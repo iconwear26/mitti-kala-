@@ -1,12 +1,23 @@
 import { useState } from 'react';
-import { MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { Box, Image as ImageIcon, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { STORE_CONFIG } from '../data/storeConfig';
+import Pottery3DCanvas, { FINISH_OPTIONS, getModelForCategory } from './Pottery3DCanvas';
 
-export default function ProductModal({ product, lang, t, onClose, onAddToCart }) {
+export default function ProductModal({
+  product,
+  initialMode = 'photo',
+  lang,
+  t,
+  onClose,
+  onAddToCart,
+}) {
   const [qty, setQty] = useState(1);
+  const [viewMode, setViewMode] = useState(initialMode);
+  const [finishId, setFinishId] = useState('terracotta');
 
   if (!product) return null;
 
+  const modelId = getModelForCategory(product.category, product.id);
   const whatsappText = encodeURIComponent(
     `Namaste ${STORE_CONFIG.brandName.en}! I want to order/enquire about:\n• ${product.name[lang]} (Qty: ${qty})\n• Price: ₹${product.price * qty}`
   );
@@ -20,8 +31,48 @@ export default function ProductModal({ product, lang, t, onClose, onAddToCart })
         </button>
 
         <div className="product-modal-grid">
-          <div className="product-modal-img">
-            <img src={product.image} alt={product.name[lang]} />
+          <div className="product-modal-img" style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
+            <div className="modal-view-tabs">
+              <button
+                type="button"
+                className={`modal-view-tab ${viewMode === 'photo' ? 'active' : ''}`}
+                onClick={() => setViewMode('photo')}
+              >
+                <ImageIcon size={14} />
+                {lang === 'hi' ? 'फोटो' : 'Photo'}
+              </button>
+              <button
+                type="button"
+                className={`modal-view-tab ${viewMode === '3d' ? 'active' : ''}`}
+                onClick={() => setViewMode('3d')}
+              >
+                <Box size={14} />
+                {lang === 'hi' ? '3D मॉडल' : '3D Model'}
+              </button>
+            </div>
+
+            {viewMode === '3d' ? (
+              <div className="modal-3d-wrap">
+                <Pottery3DCanvas modelId={modelId} finishId={finishId} height={340} />
+                <div className="modal-3d-finishes">
+                  {FINISH_OPTIONS.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setFinishId(f.id)}
+                      className={`hero-swatch ${finishId === f.id ? 'active' : ''}`}
+                      style={{ background: f.color }}
+                      title={f.label[lang]}
+                    />
+                  ))}
+                  <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.75)', marginLeft: 4 }}>
+                    {lang === 'hi' ? 'घुमाकर देखें' : 'Drag 360°'}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <img src={product.image} alt={product.name[lang]} style={{ flex: 1 }} />
+            )}
           </div>
 
           <div className="product-modal-info">

@@ -22,6 +22,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [modalViewMode, setModalViewMode] = useState('photo');
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -107,6 +108,11 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
+  const handleOpenProduct = (product, mode = 'photo') => {
+    setModalViewMode(mode);
+    setSelectedProduct(product);
+  };
+
   const handleClearFilters = () => {
     setActiveCategory('all');
     setSearchQuery('');
@@ -139,7 +145,7 @@ export default function App() {
           searchQuery={searchQuery}
           onClearFilters={handleClearFilters}
           onAddToCart={handleAddToCart}
-          onQuickView={setSelectedProduct}
+          onQuickView={handleOpenProduct}
         />
 
         <Pottery3DShowcase lang={lang} />
@@ -154,12 +160,13 @@ export default function App() {
         key={lang}
         lang={lang}
         onAddToCart={handleAddToCart}
-        onQuickView={setSelectedProduct}
+        onQuickView={handleOpenProduct}
       />
 
       <ProductModal
-        key={selectedProduct?.id || 'none'}
+        key={`${selectedProduct?.id || 'none'}-${modalViewMode}`}
         product={selectedProduct}
+        initialMode={modalViewMode}
         lang={lang}
         t={t}
         onClose={() => setSelectedProduct(null)}
