@@ -46,17 +46,7 @@ export default function Footer({ lang, t }) {
           <span>
             © {new Date().getFullYear()} {STORE_CONFIG.brandName[lang]}
           </span>
-          <span>
-            {t.footer.copyright} •{' '}
-            <a
-              href="https://www.youtube.com/watch?v=sRO-LXed3Rw"
-              target="_blank"
-              rel="noreferrer"
-              style={{ textDecoration: 'underline', opacity: 0.85 }}
-            >
-              {lang === 'hi' ? 'चाय वीडियो क्रेडिट (CC BY)' : 'Chai Backdrop Clip (CC BY)'}
-            </a>
-          </span>
+          <span>{t.footer.copyright}</span>
         </div>
       </div>
     </footer>

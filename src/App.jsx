@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PRODUCTS } from './data/products';
 import { UI_TEXT } from './data/translations';
-import ScrollKulhadBackdrop from './components/ScrollKulhadBackdrop';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import CatalogSection from './components/CatalogSection';
@@ -115,8 +114,6 @@ export default function App() {
 
   return (
     <>
-      <ScrollKulhadBackdrop lang={lang} />
-
       <div className="site-foreground">
         <Header
           lang={lang}

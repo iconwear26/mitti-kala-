@@ -15,7 +15,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: transparent;
+  background-color: var(--bg-cream);
   color: var(--text-dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -521,9 +521,7 @@ a {
 }
 
 .product-card {
-  background: rgba(255, 253, 249, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -692,9 +690,7 @@ a {
 
 /* Benefits Grid */
 .benefits-band {
-  background: rgba(242, 232, 220, 0.44);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: var(--bg-sand);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -707,7 +703,7 @@ a {
 }
 
 .benefit-card {
-  background: rgba(255, 253, 249, 0.82);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.45rem;
@@ -737,9 +733,7 @@ a {
 
 /* Bulk Orders Section */
 .bulk-card {
-  background: rgba(35, 26, 21, 0.86);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg-kiln);
   color: var(--text-light);
   border-radius: 28px;
   padding: clamp(1.75rem, 4vw, 3.2rem);
@@ -824,8 +818,7 @@ a {
 }
 
 .care-card {
-  background: rgba(255, 253, 249, 0.84);
-  backdrop-filter: blur(6px);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.5rem;
@@ -853,8 +846,7 @@ a {
 
 /* Footer */
 .site-footer {
-  background: rgba(35, 26, 21, 0.9);
-  backdrop-filter: blur(10px);
+  background: var(--bg-kiln);
   color: rgba(250, 245, 238, 0.84);
   padding: 3.2rem 0 1.6rem;
   margin-top: 2rem;
@@ -1132,139 +1124,10 @@ a {
   color: var(--text-body);
 }
 
-/* Full-Page Scroll-Scrubbed Real HD Video Back Panel */
-.scroll-3d-backpanel {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  background: #231a15;
-}
-
-.backpanel-video-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: saturate(1.08) contrast(1.05);
-}
-
-.backpanel-video-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(250, 245, 238, 0.14) 0%, rgba(250, 245, 238, 0.08) 45%, rgba(28, 16, 10, 0.30) 100%);
-}
-
-.backpanel-story-words {
-  position: absolute;
-  left: clamp(50%, 53vw, 690px);
-  right: clamp(1.5rem, 4.5vw, 4rem);
-  bottom: clamp(5.4rem, 12vh, 7.2rem);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  pointer-events: none;
-  transition: transform 90ms linear;
-}
-
-.backpanel-word-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.95rem, 4.2vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: rgba(255, 250, 242, 0.92);
-  text-shadow: 0 4px 26px rgba(20, 10, 5, 0.62);
-  user-select: none;
-}
-
-.backpanel-word-sub {
-  margin-top: 0.55rem;
-  font-size: clamp(0.76rem, 1.05vw, 0.92rem);
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: rgba(255, 248, 238, 0.88);
-  text-shadow: 0 2px 14px rgba(18, 9, 4, 0.68);
-  user-select: none;
-}
-
-/* Readable Frosted Section Headers over Real Video */
-.section-header,
-.benefits-band .container > div:first-child,
-#care .container > div:first-child {
-  background: rgba(255, 252, 247, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(184, 74, 39, 0.14);
-  border-radius: 22px;
-  padding: 1.25rem 1.55rem;
-  box-shadow: 0 10px 30px rgba(35, 22, 14, 0.08);
-}
-
-.catalog-toolbar {
-  background: rgba(255, 252, 247, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  padding: 0.85rem 1.1rem;
-}
-
-/* Open Translucent Hero over Living 3D Back Panel */
-.hero-section {
-  position: relative;
-  background: transparent;
-  padding: 1.65rem 0 2.6rem;
-}
-
-.hero-open-grid {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 2rem;
-  align-items: center;
-  min-height: 455px;
-}
-
-.hero-copy-panel {
-  background: rgba(255, 252, 247, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(184, 74, 39, 0.16);
-  border-radius: 28px;
-  padding: clamp(1.2rem, 2.5vw, 2rem);
-  box-shadow: 0 20px 50px rgba(48, 28, 16, 0.08);
-}
-
-.hero-scroll-hint {
-  margin-top: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--clay-primary);
-  background: rgba(184, 74, 39, 0.09);
-  padding: 0.42rem 0.88rem;
-  border-radius: var(--radius-pill);
-}
-
-.hero-backdrop-spacer {
-  min-height: 360px;
-}
-
+/* Elevated Product Card Polish */
 .product-card {
   position: relative;
-  background: rgba(255, 252, 247, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px rgba(48, 28, 16, 0.06);
+  box-shadow: 0 4px 18px rgba(48, 28, 16, 0.05);
 }
 
 .product-card:hover {
@@ -1487,39 +1350,11 @@ a {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero-open-grid,
   .hero-grid,
   .bulk-card,
   .product-modal-grid,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-open-grid {
-    min-height: auto;
-  }
-
-  .hero-backdrop-spacer {
-    min-height: 230px;
-  }
-
-  .backpanel-story-words {
-    left: 1rem;
-    right: 9rem;
-    bottom: 1.35rem;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .backpanel-word-title {
-    font-size: clamp(1.32rem, 5.2vw, 1.85rem);
-    line-height: 1.05;
-  }
-
-  .backpanel-word-sub {
-    margin-top: 0.28rem;
-    font-size: 0.66rem;
-    letter-spacing: 0.06em;
   }
 
   .desktop-nav {
@@ -1590,11 +1425,6 @@ a {
     padding: 1.1rem 0 2rem;
   }
 
-  .hero-copy-panel {
-    padding: 1.15rem;
-    border-radius: 22px;
-  }
-
   .hero-title {
     font-size: 1.82rem;
     margin-bottom: 0.75rem;
@@ -1619,16 +1449,6 @@ a {
   .hero-trust-row {
     gap: 0.5rem 0.9rem;
     font-size: 0.78rem;
-  }
-
-  .hero-scroll-hint {
-    margin-top: 0.85rem;
-    font-size: 0.75rem;
-    padding: 0.36rem 0.72rem;
-  }
-
-  .hero-backdrop-spacer {
-    min-height: 110px;
   }
 
   .ai-chat-root {

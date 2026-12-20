@@ -1,10 +1,10 @@
-import { ArrowDown, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 
 export default function Hero({ lang, t }) {
   return (
     <section id="top" className="hero-section">
-      <div className="container hero-open-grid">
-        <div className="hero-copy-panel">
+      <div className="container hero-grid">
+        <div>
           <span className="hero-badge">
             <Sparkles size={14} />
             {t.hero.badge}
@@ -41,19 +41,22 @@ export default function Hero({ lang, t }) {
               {t.hero.trust3}
             </span>
           </div>
-
-          <div className="hero-scroll-hint">
-            <ArrowDown size={15} />
-            <span>
-              {lang === 'hi'
-                ? 'नीचे स्क्रॉल करें — मिट्टी के कुल्हड़ में गरमागरम चाय डलते देखें'
-                : 'Scroll down — watch hot masala chai pour into real clay kulhad'}
-            </span>
-          </div>
         </div>
 
-        {/* Open showcase window so the Real 3D Kulhad & Story Words shine clearly behind Hero */}
-        <div className="hero-backdrop-spacer" aria-hidden="true" />
+        <div className="hero-media-card">
+          <img
+            src="/images/hero-pottery.jpg"
+            alt={
+              lang === 'hi'
+                ? 'कुम्हार की कार्यशाला में शुद्ध मिट्टी के कुल्हड़ और बर्तन'
+                : 'Handcrafted natural terracotta kulhads and clay pots in artisan workshop'
+            }
+          />
+          <div className="hero-floating-tag">
+            <Sparkles size={15} />
+            <span>{t.hero.sampleNotice}</span>
+          </div>
+        </div>
       </div>
     </section>
   );
