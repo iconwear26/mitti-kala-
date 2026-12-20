@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Box, Check, Eye, Plus } from 'lucide-react';
+import { Check, Eye, Plus } from 'lucide-react';
 
 export default function ProductCard({ product, lang, t, onAddToCart, onQuickView }) {
   const [justAdded, setJustAdded] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const discountPercent =
     product.mrp > product.price
@@ -16,35 +15,14 @@ export default function ProductCard({ product, lang, t, onAddToCart, onQuickView
     setTimeout(() => setJustAdded(false), 1200);
   };
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -(py * 6), ry: px * 6 });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
-  };
-
   return (
-    <article
-      className="product-card"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform:
-          tilt.rx !== 0 || tilt.ry !== 0
-            ? `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-5px)`
-            : undefined,
-      }}
-    >
+    <article className="product-card">
       <div className="product-media">
         <img
           src={product.image}
           alt={product.name[lang]}
           loading="lazy"
-          onClick={() => onQuickView(product, 'photo')}
+          onClick={() => onQuickView(product)}
           style={{ cursor: 'pointer' }}
         />
 
@@ -57,26 +35,14 @@ export default function ProductCard({ product, lang, t, onAddToCart, onQuickView
           )}
         </div>
 
-        <div className="card-quick-actions">
-          <button
-            type="button"
-            className="quick-3d-trigger"
-            onClick={() => onQuickView(product, '3d')}
-            title={lang === 'hi' ? '3D में देखें' : 'Inspect 3D Model'}
-          >
-            <Box size={13} />
-            3D
-          </button>
-
-          <button
-            type="button"
-            className="quick-view-trigger"
-            onClick={() => onQuickView(product, 'photo')}
-          >
-            <Eye size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
-            {t.catalog.quickView}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="quick-view-trigger"
+          onClick={() => onQuickView(product)}
+        >
+          <Eye size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
+          {t.catalog.quickView}
+        </button>
       </div>
 
       <div className="product-body">
@@ -85,7 +51,7 @@ export default function ProductCard({ product, lang, t, onAddToCart, onQuickView
           <span>{product.capacity[lang]}</span>
         </div>
 
-        <h3 className="product-title" onClick={() => onQuickView(product, 'photo')}>
+        <h3 className="product-title" onClick={() => onQuickView(product)}>
           {product.name[lang]}
         </h3>
 

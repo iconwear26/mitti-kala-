@@ -36,7 +36,6 @@ export default function Header({
 
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#shop" className="nav-link">{t.nav.shop}</a>
-            <a href="#studio-3d" className="nav-link">{t.nav.studio3d}</a>
             <a href="#benefits" className="nav-link">{t.nav.benefits}</a>
             <a href="#bulk" className="nav-link">{t.nav.bulk}</a>
             <a href="#care" className="nav-link">{t.nav.care}</a>
@@ -117,9 +116,6 @@ export default function Header({
         <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
           <a href="#shop" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
             {t.nav.shop}
-          </a>
-          <a href="#studio-3d" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
-            {t.nav.studio3d}
           </a>
           <a href="#benefits" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
             {t.nav.benefits}

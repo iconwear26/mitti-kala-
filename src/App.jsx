@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { PRODUCTS } from './data/products';
 import { UI_TEXT } from './data/translations';
+import ScrollKulhadBackdrop from './components/ScrollKulhadBackdrop';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Pottery3DShowcase from './components/Pottery3DShowcase';
 import CatalogSection from './components/CatalogSection';
 import BenefitsSection from './components/BenefitsSection';
 import BulkSection from './components/BulkSection';
@@ -14,7 +14,7 @@ import ProductModal from './components/ProductModal';
 import CheckoutModal from './components/CheckoutModal';
 import AiChatWidget from './components/AiChatWidget';
 
-const CART_STORAGE_KEY = 'ramu-kullad-cart-v1';
+const CART_STORAGE_KEY = 'mittikala-cart-v1';
 
 export default function App() {
   const [lang, setLang] = useState('en');
@@ -22,7 +22,6 @@ export default function App() {
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [modalViewMode, setModalViewMode] = useState('photo');
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -108,11 +107,6 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const handleOpenProduct = (product, mode = 'photo') => {
-    setModalViewMode(mode);
-    setSelectedProduct(product);
-  };
-
   const handleClearFilters = () => {
     setActiveCategory('all');
     setSearchQuery('');
@@ -121,52 +115,54 @@ export default function App() {
 
   return (
     <>
-      <Header
-        lang={lang}
-        onToggleLang={setLang}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        cartCount={totalCartCount}
-        onOpenCart={() => setCartOpen(true)}
-        t={t}
-      />
+      <ScrollKulhadBackdrop lang={lang} />
 
-      <main>
-        <Hero lang={lang} t={t} />
-
-        <CatalogSection
-          products={filteredProducts}
+      <div className="site-foreground">
+        <Header
           lang={lang}
-          t={t}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
+          onToggleLang={setLang}
           searchQuery={searchQuery}
-          onClearFilters={handleClearFilters}
-          onAddToCart={handleAddToCart}
-          onQuickView={handleOpenProduct}
+          onSearchChange={setSearchQuery}
+          cartCount={totalCartCount}
+          onOpenCart={() => setCartOpen(true)}
+          t={t}
         />
 
-        <Pottery3DShowcase lang={lang} />
-        <BenefitsSection t={t} />
-        <BulkSection key={lang} lang={lang} t={t} />
-        <CareSection t={t} />
-      </main>
+        <main>
+          <Hero lang={lang} t={t} />
 
-      <Footer lang={lang} t={t} />
+          <CatalogSection
+            products={filteredProducts}
+            lang={lang}
+            t={t}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            searchQuery={searchQuery}
+            onClearFilters={handleClearFilters}
+            onAddToCart={handleAddToCart}
+            onQuickView={setSelectedProduct}
+          />
+
+          <BenefitsSection t={t} />
+          <BulkSection key={lang} lang={lang} t={t} />
+          <CareSection t={t} />
+        </main>
+
+        <Footer lang={lang} t={t} />
+      </div>
 
       <AiChatWidget
         key={lang}
         lang={lang}
         onAddToCart={handleAddToCart}
-        onQuickView={handleOpenProduct}
+        onQuickView={setSelectedProduct}
       />
 
       <ProductModal
-        key={`${selectedProduct?.id || 'none'}-${modalViewMode}`}
+        key={selectedProduct?.id || 'none'}
         product={selectedProduct}
-        initialMode={modalViewMode}
         lang={lang}
         t={t}
         onClose={() => setSelectedProduct(null)}
