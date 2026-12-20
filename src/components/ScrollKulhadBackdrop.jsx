@@ -4,24 +4,36 @@ const TOTAL_FRAMES = 64;
 
 const STORY_STEPS = [
   {
-    range: [0.0, 0.28],
-    title: { hi: 'चाक से कुल्हड़ तक', en: 'FROM THE POTTER’S WHEEL' },
-    sub: { hi: 'कुशल कारीगरों के हाथों से आकार लेती शुद्ध मिट्टी', en: 'Hand-Thrown Natural River Clay • Scroll to Watch' },
+    range: [0.0, 0.24],
+    title: { hi: 'शुद्ध मिट्टी का कुल्हड़', en: 'EARTHEN CLAY KULHAD' },
+    sub: {
+      hi: 'असली पके कुल्हड़ • चाय डलते देखने के लिए नीचे स्क्रॉल करें',
+      en: 'Natural Kiln-Fired Terracotta • Scroll to Pour Hot Chai',
+    },
   },
   {
-    range: [0.25, 0.56],
-    title: { hi: 'मिट्टी की सोंधी खुशबू', en: 'SHAPED BY MASTER KUMHARS' },
-    sub: { hi: 'बिना केमिकल • बिना पॉलिश • भट्टी में पकी मिट्टी', en: '100% Natural Kiln-Fired Terracotta' },
+    range: [0.24, 0.56],
+    title: { hi: 'गरमा-गरम चाय की धार', en: 'POURING STEAMING CHAI' },
+    sub: {
+      hi: 'ताज़ा मसाला चाय सीधे असली मिट्टी के कुल्हड़ में',
+      en: 'Hot Masala Chai Flowing Straight Into Real Clay Kulhads',
+    },
   },
   {
-    range: [0.52, 0.82],
-    title: { hi: 'गरमा-गरम कुल्हड़ चाय', en: 'STEAMING MASALA CHAI' },
-    sub: { hi: 'असली भारतीय स्वाद और हर घूँट में देसी मिठास', en: 'Poured Fresh • Alkaline & Earthern Aroma' },
+    range: [0.56, 0.82],
+    title: { hi: 'सोंधी मिट्टी की खुशबू', en: 'DESI KULHAD AROMA' },
+    sub: {
+      hi: 'हर घूँट में मिट्टी की मिठास और पारंपरिक स्वाद',
+      en: 'Warm Porous Clay Infuses Every Sip With Authentic Taste',
+    },
   },
   {
-    range: [0.78, 1.01],
-    title: { hi: 'हर घर और कैफे की पसंद', en: 'MITTIKALA • DIRECT SUPPLY' },
-    sub: { hi: 'खुदरा व थोक ऑर्डर • कॉल / WhatsApp: +91 93521 27022', en: 'Pan-India Retail & Bulk • +91 93521 27022' },
+    range: [0.82, 1.01],
+    title: { hi: 'सीधे कारीगर से ऑर्डर', en: 'MITTIKALA • DIRECT SUPPLY' },
+    sub: {
+      hi: 'खुदरा व थोक सप्लाई • कॉल / WhatsApp: +91 93521 27022',
+      en: 'Pan-India Retail & Bulk • +91 93521 27022',
+    },
   },
 ];
 
@@ -49,18 +61,26 @@ export default function ScrollKulhadBackdrop({ lang }) {
     window.addEventListener('scroll', updateTargetScroll, { passive: true });
     window.addEventListener('resize', updateTargetScroll);
 
+    let viewportW = Math.max(320, window.innerWidth);
+    let viewportH = Math.max(320, window.innerHeight);
+
     const resizeCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(320, window.innerWidth);
-      const h = Math.max(320, window.innerHeight);
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      const box = canvas.parentElement?.getBoundingClientRect();
+      viewportW = Math.max(320, Math.round(box?.width || window.innerWidth));
+      viewportH = Math.max(320, Math.round(box?.height || window.innerHeight));
+      canvas.width = Math.round(viewportW * dpr);
+      canvas.height = Math.round(viewportH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+    const ro = typeof ResizeObserver !== 'undefined' && canvas.parentElement
+      ? new ResizeObserver(resizeCanvas)
+      : null;
+    if (ro && canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    }
 
     // Preload frame 00 first, then load remaining 63 frames smoothly
     const loaded = new Array(TOTAL_FRAMES).fill(null);
@@ -82,8 +102,8 @@ export default function ScrollKulhadBackdrop({ lang }) {
 
     const drawCoverImage = (img, alpha, scaleBoost, panX) => {
       if (!img || !img.complete || img.naturalWidth === 0) return;
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
+      const cw = viewportW;
+      const ch = viewportH;
       const imgAspect = img.naturalWidth / img.naturalHeight;
       const boxAspect = cw / ch;
 
@@ -121,8 +141,8 @@ export default function ScrollKulhadBackdrop({ lang }) {
         setScrollState((prev) => (Math.abs(prev - s) > 0.004 ? s : prev));
       }
 
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
+      const cw = viewportW;
+      const ch = viewportH;
       ctx.clearRect(0, 0, cw, ch);
 
       const exactIdx = s * (TOTAL_FRAMES - 1);
@@ -157,6 +177,7 @@ export default function ScrollKulhadBackdrop({ lang }) {
 
     return () => {
       cancelAnimationFrame(frameId);
+      if (ro) ro.disconnect();
       window.removeEventListener('scroll', updateTargetScroll);
       window.removeEventListener('resize', updateTargetScroll);
       window.removeEventListener('resize', resizeCanvas);
