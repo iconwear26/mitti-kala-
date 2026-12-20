@@ -46,8 +46,8 @@ export default function Hero({ lang, t }) {
             <ArrowDown size={15} />
             <span>
               {lang === 'hi'
-                ? 'नीचे स्क्रॉल करें — असली कुल्हड़ में गरमा-गरम चाय 3D में चलते देखें'
-                : 'Scroll down — watch steaming chai pour into our real 3D Kulhad'}
+                ? 'नीचे स्क्रॉल करें — चाक पर मिट्टी से चाय तक का असली वीडियो देखें'
+                : 'Scroll down — watch real clay wheel & hot chai video'}
             </span>
           </div>
         </div>

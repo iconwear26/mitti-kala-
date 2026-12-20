@@ -1132,30 +1132,35 @@ a {
   color: var(--text-body);
 }
 
-/* Full-Page Scroll-Driven Real 3D Kulhad Back Panel */
+/* Full-Page Scroll-Scrubbed Real HD Video Back Panel */
 .scroll-3d-backpanel {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: #231a15;
 }
 
-.backpanel-atmosphere {
+.backpanel-video-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.backpanel-video-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 75% 22%, rgba(214, 149, 77, 0.28), transparent 48%),
-    radial-gradient(circle at 20% 80%, rgba(184, 74, 39, 0.14), transparent 52%),
-    linear-gradient(145deg, #fbf6ef 0%, #f1e3d1 52%, #e6d2ba 100%);
-  background-size: 130% 130%;
-  transition: background-position 120ms linear;
+    linear-gradient(180deg, rgba(250, 245, 238, 0.42) 0%, rgba(250, 245, 238, 0.28) 45%, rgba(244, 232, 218, 0.46) 100%);
 }
 
 .backpanel-story-words {
   position: absolute;
   inset: auto 0 11vh 0;
-  padding-inline: clamp(1.5rem, 6vw, 5.5rem);
+  padding-inline: clamp(1.25rem, 6vw, 5.5rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1165,30 +1170,46 @@ a {
 
 .backpanel-word-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 7.5vw, 6.2rem);
+  font-size: clamp(2.4rem, 7vw, 5.8rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.03em;
-  color: rgba(184, 74, 39, 0.13);
+  color: rgba(255, 250, 242, 0.34);
+  text-shadow: 0 4px 28px rgba(32, 18, 10, 0.35);
   user-select: none;
 }
 
 .backpanel-word-sub {
   margin-top: 0.65rem;
-  font-size: clamp(0.82rem, 1.35vw, 1.05rem);
+  font-size: clamp(0.8rem, 1.3vw, 1.02rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(52, 34, 24, 0.34);
+  color: rgba(255, 248, 238, 0.56);
+  text-shadow: 0 2px 14px rgba(32, 18, 10, 0.42);
   user-select: none;
 }
 
-.backpanel-webgl,
-.backpanel-fx-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* Readable Frosted Section Headers over Real Video */
+.section-header,
+.benefits-band .container > div:first-child,
+#care .container > div:first-child {
+  background: rgba(255, 252, 247, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 74, 39, 0.14);
+  border-radius: 22px;
+  padding: 1.25rem 1.55rem;
+  box-shadow: 0 10px 30px rgba(35, 22, 14, 0.08);
+}
+
+.catalog-toolbar {
+  background: rgba(255, 252, 247, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 0.85rem 1.1rem;
 }
 
 /* Open Translucent Hero over Living 3D Back Panel */
@@ -1540,5 +1561,27 @@ a {
   .quick-view-trigger {
     opacity: 1;
     transform: none;
+  }
+
+  .hero-section {
+    padding: 1.5rem 0 2.2rem;
+  }
+
+  .hero-backdrop-spacer {
+    min-height: 150px;
+  }
+
+  .ai-chat-root {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .ai-fab-btn {
+    padding: 0.66rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .site-footer {
+    padding-bottom: 4.5rem;
   }
 }
